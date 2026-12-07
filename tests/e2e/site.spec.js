@@ -165,6 +165,46 @@ test('uses the requested light and dark backgrounds', async ({ page }) => {
   }
 });
 
+test('keeps inverted surfaces dark and uses the self-hosted typeface in both themes', async ({ page }) => {
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/');
+    for (const selector of ['.ticker', '.site-footer', '.card-base']) {
+      await expect(page.locator(selector)).toHaveCSS('background-color', 'rgb(27, 26, 23)');
+      await expect(page.locator(selector)).toHaveCSS('color', 'rgb(244, 242, 236)');
+    }
+    for (const selector of ['.ticker-inner span:nth-child(2)', '.footer-bottom > span:last-child span', '.footer-brand .brand-dot']) {
+      await expect(page.locator(selector)).toHaveCSS('color', 'rgb(245, 181, 27)');
+    }
+    await expect(page.locator('.mini-mark b').first()).toHaveCSS('background-color', 'rgb(244, 242, 236)');
+    await expect(page.locator('.button-dark').first()).toHaveCSS('background-color', 'rgb(245, 181, 27)');
+    await expect(page.locator('.button-dark').first()).toHaveCSS('color', 'rgb(27, 26, 23)');
+    for (const selector of ['h1', '#idea h2', '.form-card h3', '.art-card strong']) {
+      await expect(page.locator(selector).first()).toHaveCSS('font-family', /Instrument Sans/);
+    }
+    await expect(page.locator('.brand').first()).toHaveCSS('font-weight', '700');
+    await page.locator('.footer-links a').first().focus();
+    await expect(page.locator('.footer-links a').first()).toHaveCSS('outline-color', 'rgb(244, 242, 236)');
+  }
+});
+
+test('section navigation remains available on mobile without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 812 }, javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const path of ['/', '/privacy.html']) {
+    await page.goto(path);
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    for (const name of ['The idea', 'How it works', 'Roadmap', 'FAQ']) {
+      await expect(nav.getByRole('link', { name })).toBeVisible();
+    }
+    await nav.getByRole('link', { name: 'Roadmap' }).click();
+    await expect(page).toHaveURL(/#roadmap$/);
+    await expect(page.locator('#roadmap')).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+  await context.close();
+});
+
 test('mobile layout does not scroll horizontally', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const path of ['/', '/privacy.html']) {
