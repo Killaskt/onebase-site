@@ -5,7 +5,7 @@ export const CONFIG = Object.freeze({
   demoUrl: 'https://killaskt.github.io/onebase-demo/',
   sourceUrl: 'https://github.com/Killaskt/onebase-demo',
   siteUrl: '',
-  contactEmail: 'REPLACE_ME@example.com',
+  contactEmail: 'shazambbw@protonmail.com',
   supabaseUrl: 'https://xrtzwckkpvloidagaswn.supabase.co',
   supabasePublishableKey: 'REPLACE_WITH_SUPABASE_PUBLISHABLE_KEY',
 });

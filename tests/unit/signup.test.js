@@ -18,7 +18,7 @@ test('configuration exposes the values needed by the site and signup form', () =
   assert.equal(CONFIG.tagline, 'Obsidian for apps');
   assert.equal(CONFIG.demoUrl, 'https://killaskt.github.io/onebase-demo/');
   assert.equal(CONFIG.sourceUrl, 'https://github.com/Killaskt/onebase-demo');
-  assert.equal(CONFIG.contactEmail, 'REPLACE_ME@example.com');
+  assert.equal(CONFIG.contactEmail, 'shazambbw@protonmail.com');
 });
 
 test('accepts a valid email and an optional idea', () => {
