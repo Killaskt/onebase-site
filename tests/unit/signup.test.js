@@ -18,6 +18,7 @@ test('configuration exposes the values needed by the site and signup form', () =
   assert.equal(CONFIG.tagline, 'Obsidian for apps');
   assert.equal(CONFIG.demoUrl, 'https://killaskt.github.io/onebase-demo/');
   assert.equal(CONFIG.sourceUrl, 'https://github.com/Killaskt/onebase-demo');
+  assert.equal(CONFIG.siteUrl, 'https://killaskt.github.io/onebase-site/');
   assert.equal(CONFIG.contactEmail, 'shazambbw@protonmail.com');
 });
 
