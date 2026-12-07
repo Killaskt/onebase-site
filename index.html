@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OneBase is an early concept for local-first apps built around your own data.">
+  <meta name="theme-color" content="#F4F2EC">
+  <title>OneBase — Obsidian for apps</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript><style>#signup-form .field, #signup-form .form-submit { display: none; }</style></noscript>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span data-brand>OneBase</span><span class="brand-dot" aria-hidden="true">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#idea">The idea</a><a href="#how-it-works">How it works</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
+    <a class="header-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
+  </div></header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> AN EARLY IDEA FOR A DIFFERENT KIND OF APP</p>
+        <h1 id="hero-title">Your data.<br>Your apps.<br><em>Your rules.</em></h1>
+        <p class="hero-description"><strong data-tagline>Obsidian for apps</strong> — a personal, local-first base for your data, with small interfaces you can swap without leaving your data behind.</p>
+        <div class="button-row"><a class="button button-dark" href="#early-access">Join the early-access list <span aria-hidden="true">↗</span></a><a class="text-link" data-demo-link href="https://killaskt.github.io/onebase-demo/">Explore the early demo <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-note"><span class="asterisk" aria-hidden="true">✳</span> An unfinished demo, not a finished product.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Diagram showing local data at the center of interchangeable interfaces">
+        <div class="art-top"><span>THE LOCAL-FIRST MODEL</span><span>FIG. 01</span></div>
+        <div class="art-canvas" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+          <div class="art-card card-idea"><span>01 / YOUR DATA</span><strong>On your<br>device.</strong><i>✳</i></div>
+          <div class="art-card card-base"><span>02 / YOUR INTERFACE</span><div class="mini-mark"><b></b><b></b><b></b><b></b></div><strong>Change the view.<br>Keep the data.</strong></div>
+          <div class="art-label">ONE BASE<br>MANY POSSIBILITIES <span>↗</span></div>
+        </div>
+        <div class="art-bottom"><span>LOCAL DATA → USEFUL VIEWS</span><span>YOUR RULES</span></div>
+      </div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="shell ticker-inner"><span>LOCAL FIRST</span><span>✳</span><span>OFFLINE BY DESIGN</span><span>✳</span><span>YOUR DATA STAYS YOURS</span><span>✳</span><span>CHANGE THE VIEW, KEEP THE DATA</span></div></div>
+
+    <section class="section shell" id="idea" aria-labelledby="idea-title">
+      <div class="section-heading"><p class="eyebrow">01 / THE IDEA</p><div><h2 id="idea-title">Your data deserves<br><em>room to move.</em></h2><p>Today, data, interfaces, and algorithms often come bundled together. Changing the app can mean leaving your information behind. What if those pieces were separate?</p></div></div>
+      <div class="principles">
+        <article class="principle"><div class="principle-top"><span>01 / DATA</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>One local base</h3><p>Your personal data lives in an on-device SQLite database and works offline. Export it as a <code>.sqlite</code> file.</p></article>
+        <article class="principle"><div class="principle-top"><span>02 / INTERFACES</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-lines" aria-hidden="true"><i></i><i></i><i></i></div><h3>Views you can swap</h3><p>Small, declarative interfaces give your data different shapes. Swap or delete an interface and your data stays put.</p></article>
+        <article class="principle"><div class="principle-top"><span>03 / ALGORITHMS</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-spark" aria-hidden="true">✳</div><h3>Rules you choose</h3><p>Keep the logic separate, too. You decide what works for you instead of being locked into someone else’s algorithm.</p></article>
+      </div>
+    </section>
+
+    <section class="process-section" id="how-it-works" aria-labelledby="process-title"><div class="shell process-inner">
+      <div class="process-intro"><p class="eyebrow">02 / HOW IT WORKS</p><h2 id="process-title">A new interface.<br><em>Same data.</em></h2><p>The unfinished demo uses real SQLite in your browser, saved to your device. Chat to create and edit interface specs for screens, forms, lists, charts, and stats; it’s also an installable PWA.</p><a class="text-link" data-demo-link href="https://killaskt.github.io/onebase-demo/">Try the unfinished demo <span aria-hidden="true">↗</span></a></div>
+      <div class="steps">
+        <div class="step"><span class="step-number">01</span><div><h3>Bring your data</h3><p>Your data is stored locally in SQLite, so you can work offline and take your database with you.</p></div><span class="step-symbol" aria-hidden="true">↗</span></div>
+        <div class="step"><span class="step-number">02</span><div><h3>Describe a view</h3><p>Interfaces are declarative: nothing generated runs as code. An optional AI assist sees only table and column names, never your rows. Use your own Claude key in the browser, or use the scripted fallback.</p></div><span class="step-symbol" aria-hidden="true">✳</span></div>
+        <div class="step"><span class="step-number">03</span><div><h3>You stay in control</h3><p>Allow or deny each interface. Swap or delete it whenever you like; your underlying data remains.</p></div><span class="step-symbol" aria-hidden="true">→</span></div>
+      </div>
+    </div></section>
+
+    <section class="section shell" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-heading"><p class="eyebrow">03 / THE ROAD AHEAD</p><div><h2 id="roadmap-title">Small steps.<br><em>Big possibilities.</em></h2><p>This is an early project, not a promise of finished features. Here’s the direction we’re exploring.</p></div></div>
+      <div class="principles roadmap">
+        <article class="principle"><div class="principle-top"><span>01 / MVP</span></div><h3>Build the foundation</h3><p>Training, an on-device database, an installable PWA, CSV import, row editing, database file import and export, and one editable rule. Local use is free with no account. Optional membership sign-in would use an account only for email, membership, and connector tokens; app data stays on your device.</p></article>
+        <article class="principle"><div class="principle-top"><span>02 / NEXT</span></div><h3>Give apps hands</h3><p>Explore connectors that bring data from existing services into your base.</p></article>
+        <article class="principle"><div class="principle-top"><span>03 / AFTER MVP</span></div><h3>Native iOS</h3><p>A native iOS app is planned after the MVP.</p></article>
+      </div>
+      <p class="roadmap-ideas"><strong>Ideas to explore, not commitments:</strong> optional sync and an interface marketplace.</p>
+    </section>
+
+    <section class="process-section" id="faq" aria-labelledby="faq-title"><div class="shell process-inner">
+      <div class="process-intro"><p class="eyebrow">04 / QUESTIONS</p><h2 id="faq-title">The details,<br><em>in plain language.</em></h2></div>
+      <div class="steps faq">
+        <div class="step"><div><h3>Where does my data live?</h3><p>On your device, in SQLite. The local-first approach is designed to work offline, and you can export your database as a <code>.sqlite</code> file.</p></div></div>
+        <div class="step"><div><h3>What does the AI see?</h3><p>If you choose to use AI, it sees table and column names only, not your data rows. You can use your own Claude key in the browser, or use the scripted fallback instead.</p></div></div>
+        <div class="step"><div><h3>How much will it cost?</h3><p>Pricing is undecided. Local use is intended to be free and won’t require an account.</p></div></div>
+        <div class="step"><div><h3>Is <span data-brand>OneBase</span> the final name?</h3><p>It’s a working name for now.</p></div></div>
+        <div class="step"><div><h3>Will there be an iOS app?</h3><p>Native iOS is planned after the MVP. The MVP direction includes an installable PWA.</p></div></div>
+      </div>
+    </div></section>
+
+    <section class="section shell signup-section" id="early-access" aria-labelledby="signup-title">
+      <div class="signup-copy"><p class="eyebrow">05 / GET IN EARLY</p><h2 id="signup-title">Interested?<br><em>Let’s keep in touch.</em></h2><p>Join the list for early-access news, and tell us what you’d like to make with your data.</p><div class="signup-note"><span aria-hidden="true">✳</span><p>This is an early project.<br><strong>Your perspective can help shape it.</strong></p></div></div>
+      <div class="form-card"><div class="form-card-heading"><span>EARLY ACCESS</span><span aria-hidden="true">✳</span></div><h3>Join the list.</h3><p>Leave your email and, if you like, a little about your idea.</p>
+        <form id="signup-form" method="post">
+          <div class="field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="email-error"><p class="field-error" id="email-error" data-error="email" aria-live="polite"></p></div>
+          <div class="field"><label for="signup-idea">What would you build?</label><p class="optional">Optional, 500 characters max.</p><textarea id="signup-idea" name="idea" rows="4" maxlength="500" placeholder="Tell us about your idea." aria-describedby="idea-error"></textarea><p class="field-error" id="idea-error" data-error="idea" aria-live="polite"></p></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="button button-dark form-submit" type="submit">Join the early-access list <span aria-hidden="true">↗</span></button>
+          <p class="form-status" data-signup-status role="status" aria-live="polite"></p>
+          <p class="form-footnote">We use your email and idea only for early-access news. We won’t sell or share them. Ask for removal at <a data-contact-email href="mailto:shazambbw@protonmail.com">shazambbw@protonmail.com</a>. See our <a href="privacy.html">privacy notice</a>.</p>
+          <noscript><p class="form-footnote">JavaScript is required to join the early-access list.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><div class="footer-main"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span data-brand>OneBase</span><span class="brand-dot" aria-hidden="true">.</span></a><p>A working name for a different kind of app.</p></div><div class="footer-links"><a data-demo-link href="https://killaskt.github.io/onebase-demo/">Demo</a><a data-source-link href="https://github.com/Killaskt/onebase-demo">Source</a><a href="privacy.html">Privacy</a></div></div><div class="footer-bottom"><span>© <span data-brand>OneBase</span></span><span>YOUR DATA. YOUR RULES. <span aria-hidden="true">✳</span></span></div></div></footer>
+</body>
+</html>

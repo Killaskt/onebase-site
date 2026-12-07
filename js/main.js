@@ -1,0 +1,29 @@
+import { CONFIG } from './config.js';
+import { initSignupForm } from './signup.js';
+
+function setText(selector, value) {
+  if (!value) return;
+  document.querySelectorAll(selector).forEach((element) => {
+    element.textContent = value;
+  });
+}
+
+function setLink(selector, value) {
+  if (!value) return;
+  document.querySelectorAll(selector).forEach((element) => {
+    element.href = value;
+  });
+}
+
+setText('[data-brand]', CONFIG.brandName);
+setText('[data-tagline]', CONFIG.tagline);
+setLink('[data-demo-link]', CONFIG.demoUrl);
+setLink('[data-source-link]', CONFIG.sourceUrl);
+setLink('[data-contact-email]', CONFIG.contactEmail && `mailto:${CONFIG.contactEmail}`);
+setText('[data-contact-email]', CONFIG.contactEmail);
+document.querySelectorAll('[data-brand-home]').forEach((element) => {
+  element.setAttribute('aria-label', `${CONFIG.brandName} home`);
+});
+document.title = document.title.replace(/OneBase/g, CONFIG.brandName);
+document.documentElement.style.setProperty('--brand-name', JSON.stringify(CONFIG.brandName));
+initSignupForm(document.querySelector('#signup-form'));
