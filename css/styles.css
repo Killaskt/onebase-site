@@ -31,7 +31,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-size: 1.48rem; font-weight: 700; letter-spacing: -.08em; line-height: 1; white-space: nowrap; }
-.brand-dot { color: var(--orange); margin-left: -.55rem; }
+.brand-dot { color: var(--accent-text); margin-left: -.55rem; }
+.site-footer .brand-dot { color: var(--orange); }
 .brand-mark { width: 25px; height: 25px; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 3px; flex: none; }
 .brand-mark span { background: currentColor; }
 .brand-mark span:last-child { background: var(--orange); }
