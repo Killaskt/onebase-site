@@ -18,6 +18,17 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
+To use an already-installed Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`
+to its path before running the e2e tests.
+
+## Design
+
+The page follows the "Modules" design: one long page (`index.html`) styled by
+`css/styles.css`, whose colours and fonts are CSS variables at the top of the
+file. It is light-only. The hero's app tile animation is disabled under
+`prefers-reduced-motion`. On phones the nav collapses into a menu button when
+JavaScript is available, and stays a visible row of links without it.
+
 ## Rename the site
 
 Change `brandName` in `js/config.js`; change `tagline` there too if needed.

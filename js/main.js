@@ -27,3 +27,20 @@ document.querySelectorAll('[data-brand-home]').forEach((element) => {
 document.title = document.title.replace(/OneBase/g, CONFIG.brandName);
 document.documentElement.style.setProperty('--brand-name', JSON.stringify(CONFIG.brandName));
 initSignupForm(document.querySelector('#signup-form'));
+
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('#site-nav');
+if (menuButton && menu) {
+  const setOpen = (open) => {
+    menu.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+  };
+  menuButton.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+  menu.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      menuButton.focus();
+    }
+  });
+}

@@ -3,99 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OneBase is an early concept for local-first apps built around your own data.">
-  <meta name="theme-color" content="#F4F2EC">
-  <title>OneBase — Obsidian for apps</title>
+  <meta name="description" content="OneBase is an early demo of local-first apps that snap onto one base of your own data.">
+  <meta name="theme-color" content="#EDEDEA">
+  <title>OneBase — One base. Snap on any app.</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
   <noscript><style>#signup-form .field, #signup-form .form-submit { display: none; }</style></noscript>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span data-brand>OneBase</span><span class="brand-dot" aria-hidden="true">.</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a href="#idea">The idea</a><a href="#how-it-works">How it works</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
-    <a class="header-cta" href="#early-access">Get early access <span aria-hidden="true">↗</span></a>
-  </div></header>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><svg class="brand-mark" aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="16" width="26" height="11" rx="4" fill="#1A1A1A"/><rect x="4" y="4" width="10" height="10" rx="3" fill="#F5B51B"/><rect x="16" y="4" width="10" height="10" rx="3" fill="#1A1A1A"/></svg><span data-brand>OneBase</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h14M2 13h14"/></svg></button>
+      <nav class="main-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#idea">The idea</a><a href="#how-it-works">How it works</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a class="nav-cta" href="#early-access">Get early access</a>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> AN EARLY IDEA FOR A DIFFERENT KIND OF APP</p>
-        <h1 id="hero-title">Your data.<br>Your apps.<br><em>Your rules.</em></h1>
-        <p class="hero-description"><strong data-tagline>Obsidian for apps</strong> — a personal, local-first base for your data, with small interfaces you can swap without leaving your data behind.</p>
-        <div class="button-row"><a class="button button-dark" href="#early-access">Join the early-access list <span aria-hidden="true">↗</span></a><a class="text-link" data-demo-link href="https://killaskt.github.io/onebase-demo/">Explore the early demo <span aria-hidden="true">↗</span></a></div>
-        <p class="hero-note"><span class="asterisk" aria-hidden="true">✳</span> An unfinished demo, not a finished product.</p>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <p class="mono eyebrow"><span class="dot dot-amber" aria-hidden="true"></span>Early demo · runs on your device</p>
+        <h1 id="hero-title">One base.<br>Snap on any app.</h1>
+        <p class="lead">Your data lives in one base on your phone. <span class="wide">Apps are modules that snap onto it — a workout log, a budget, a reading tracker. Describe one and it’s built.</span><span class="narrow">Apps snap onto it.</span> Pull one off and your data stays.</p>
       </div>
-      <div class="hero-art" role="img" aria-label="Diagram showing local data at the center of interchangeable interfaces">
-        <div class="art-top"><span>THE LOCAL-FIRST MODEL</span><span>FIG. 01</span></div>
-        <div class="art-canvas" aria-hidden="true">
-          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
-          <div class="art-card card-idea"><span>01 / YOUR DATA</span><strong>On your<br>device.</strong><i>✳</i></div>
-          <div class="art-card card-base"><span>02 / YOUR INTERFACE</span><div class="mini-mark"><b></b><b></b><b></b><b></b></div><strong>Change the view.<br>Keep the data.</strong></div>
-          <div class="art-label">ONE BASE<br>MANY POSSIBILITIES <span>↗</span></div>
+      <div class="hero-cta">
+        <div class="btn-row"><a class="btn btn-amber" href="#early-access">Join the early-access list</a><a class="btn btn-white" data-demo-link href="https://killaskt.github.io/onebase-demo/">Try the demo</a></div>
+        <p class="mono fine">Local-first · works offline · <span class="wide">free to try, no account</span><span class="narrow">no account</span></p>
+      </div>
+      <div class="hero-art">
+        <div class="device" role="img" aria-label="Illustration: three apps, a workout log, a budget and a reading tracker, snapped onto one on-device database, with a new Plate Calculator app dropping into the empty slot.">
+          <div class="device-grid" aria-hidden="true">
+            <div class="mod mod-sage"><p class="mono mod-label">Workout</p><p class="mod-name">FitTrack</p><p class="mod-line">Bench 87.5 kg</p></div>
+            <div class="mod mod-sand"><p class="mono mod-label">Budget</p><p class="mod-name">CoinJar</p><p class="mod-line">Groceries $64.20</p></div>
+            <div class="mod mod-sky"><p class="mono mod-label">Reading</p><p class="mod-name">PagePal</p><p class="mod-line">Piranesi p. 112</p></div>
+            <div class="slot"><span class="slot-text"><span class="wide">+ Describe an app</span><span class="narrow">+ Describe one</span></span>
+              <div class="mod mod-lilac snap-tile"><p class="mono mod-label">Snapping on · just built</p><p class="mod-name">Plate Calculator</p><p class="mod-line">102.5 kg → 25 + 15 + 1.25</p></div>
+            </div>
+          </div>
+          <div class="device-foot mono" aria-hidden="true"><span>onebase.sqlite<span class="narrow"> · on this device</span></span><span class="wide"><span class="dot dot-green"></span>On this device</span></div>
         </div>
-        <div class="art-bottom"><span>LOCAL DATA → USEFUL VIEWS</span><span>YOUR RULES</span></div>
-      </div>
-    </section>
-    <div class="ticker" aria-hidden="true"><div class="shell ticker-inner"><span>LOCAL FIRST</span><span>✳</span><span>OFFLINE BY DESIGN</span><span>✳</span><span>YOUR DATA STAYS YOURS</span><span>✳</span><span>CHANGE THE VIEW, KEEP THE DATA</span></div></div>
-
-    <section class="section shell" id="idea" aria-labelledby="idea-title">
-      <div class="section-heading"><p class="eyebrow">01 / THE IDEA</p><div><h2 id="idea-title">Your data deserves<br><em>room to move.</em></h2><p>Today, data, interfaces, and algorithms often come bundled together. Changing the app can mean leaving your information behind. What if those pieces were separate?</p></div></div>
-      <div class="principles">
-        <article class="principle"><div class="principle-top"><span>01 / DATA</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>One local base</h3><p>Your personal data lives in an on-device SQLite database and works offline. Export it as a <code>.sqlite</code> file.</p></article>
-        <article class="principle"><div class="principle-top"><span>02 / INTERFACES</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-lines" aria-hidden="true"><i></i><i></i><i></i></div><h3>Views you can swap</h3><p>Small, declarative interfaces give your data different shapes. Swap or delete an interface and your data stays put.</p></article>
-        <article class="principle"><div class="principle-top"><span>03 / ALGORITHMS</span><span aria-hidden="true">↗</span></div><div class="principle-icon icon-spark" aria-hidden="true">✳</div><h3>Rules you choose</h3><p>Keep the logic separate, too. You decide what works for you instead of being locked into someone else’s algorithm.</p></article>
       </div>
     </section>
 
-    <section class="process-section" id="how-it-works" aria-labelledby="process-title"><div class="shell process-inner">
-      <div class="process-intro"><p class="eyebrow">02 / HOW IT WORKS</p><h2 id="process-title">A new interface.<br><em>Same data.</em></h2><p>The unfinished demo uses real SQLite in your browser, saved to your device. Chat to create and edit interface specs for screens, forms, lists, charts, and stats; it’s also an installable PWA.</p><a class="text-link" data-demo-link href="https://killaskt.github.io/onebase-demo/">Try the unfinished demo <span aria-hidden="true">↗</span></a></div>
-      <div class="steps">
-        <div class="step"><span class="step-number">01</span><div><h3>Bring your data</h3><p>Your data is stored locally in SQLite, so you can work offline and take your database with you.</p></div><span class="step-symbol" aria-hidden="true">↗</span></div>
-        <div class="step"><span class="step-number">02</span><div><h3>Describe a view</h3><p>Interfaces are declarative: nothing generated runs as code. An optional AI assist sees only table and column names, never your rows. Use your own Claude key in the browser, or use the scripted fallback.</p></div><span class="step-symbol" aria-hidden="true">✳</span></div>
-        <div class="step"><span class="step-number">03</span><div><h3>You stay in control</h3><p>Allow or deny each interface. Swap or delete it whenever you like; your underlying data remains.</p></div><span class="step-symbol" aria-hidden="true">→</span></div>
+    <section class="section" id="idea" aria-labelledby="idea-title">
+      <div class="wrap stack">
+        <div class="section-head">
+          <div class="head-main"><p class="mono kicker">01 / The idea</p><h2 id="idea-title">Your apps shouldn’t own your data.</h2></div>
+          <p class="head-aside">Today each app keeps its own copy. Switch apps and your history stays behind. OneBase flips it: the data is the product, the apps are swappable.</p>
+        </div>
+        <div class="compare">
+          <div class="panel panel-muted">
+            <p class="mono kicker">Today · three apps, three copies</p>
+            <div class="trio">
+              <div class="silo"><div class="mod mod-sage"><p class="mod-name">FitTrack</p></div><p class="mono silo-db">fittrack.db · locked</p></div>
+              <div class="silo"><div class="mod mod-sand"><p class="mod-name">CoinJar</p></div><p class="mono silo-db">coinjar.db · locked</p></div>
+              <div class="silo"><div class="mod mod-sky"><p class="mod-name">PagePal</p></div><p class="mono silo-db">pagepal.db · locked</p></div>
+            </div>
+            <p class="panel-text">Nothing talks to anything else. Delete the app, lose the history.</p>
+          </div>
+          <div class="panel panel-white">
+            <p class="mono kicker kicker-ink"><span class="dot dot-amber" aria-hidden="true"></span>OneBase · three apps, one base</p>
+            <div class="base">
+              <div class="trio">
+                <div class="mod mod-sage"><p class="mod-name">FitTrack</p></div>
+                <div class="mod mod-sand"><p class="mod-name">CoinJar</p></div>
+                <div class="mod mod-sky"><p class="mod-name">PagePal</p></div>
+              </div>
+              <p class="mono base-label">onebase.sqlite · shared by all three</p>
+            </div>
+            <p class="panel-text panel-text-ink">Every app reads and writes the same base on your device. Pull one off and the data stays. Export it all as one file.</p>
+          </div>
+        </div>
+        <ul class="pillars">
+          <li class="card"><p class="mono kicker">Data</p><p class="card-title">One local base. Offline. Yours to export.</p></li>
+          <li class="card"><p class="mono kicker">Apps</p><p class="card-title">Modules you snap on, swap, or delete.</p></li>
+          <li class="card"><p class="mono kicker">Rules</p><p class="card-title">Logic you choose, not someone else’s algorithm.</p></li>
+        </ul>
       </div>
-    </div></section>
-
-    <section class="section shell" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="section-heading"><p class="eyebrow">03 / THE ROAD AHEAD</p><div><h2 id="roadmap-title">Small steps.<br><em>Big possibilities.</em></h2><p>This is an early project, not a promise of finished features. Here’s the direction we’re exploring.</p></div></div>
-      <div class="principles roadmap">
-        <article class="principle"><div class="principle-top"><span>01 / MVP</span></div><h3>Build the foundation</h3><p>Training, an on-device database, an installable PWA, CSV import, row editing, database file import and export, and one editable rule. Local use is free with no account. Optional membership sign-in would use an account only for email, membership, and connector tokens; app data stays on your device.</p></article>
-        <article class="principle"><div class="principle-top"><span>02 / NEXT</span></div><h3>Give apps hands</h3><p>Explore connectors that bring data from existing services into your base.</p></article>
-        <article class="principle"><div class="principle-top"><span>03 / AFTER MVP</span></div><h3>Native iOS</h3><p>A native iOS app is planned after the MVP.</p></article>
-      </div>
-      <p class="roadmap-ideas"><strong>Ideas to explore, not commitments:</strong> optional sync and an interface marketplace.</p>
     </section>
 
-    <section class="process-section" id="faq" aria-labelledby="faq-title"><div class="shell process-inner">
-      <div class="process-intro"><p class="eyebrow">04 / QUESTIONS</p><h2 id="faq-title">The details,<br><em>in plain language.</em></h2></div>
-      <div class="steps faq">
-        <div class="step"><div><h3>Where does my data live?</h3><p>On your device, in SQLite. The local-first approach is designed to work offline, and you can export your database as a <code>.sqlite</code> file.</p></div></div>
-        <div class="step"><div><h3>What does the AI see?</h3><p>If you choose to use AI, it sees table and column names only, not your data rows. You can use your own Claude key in the browser, or use the scripted fallback instead.</p></div></div>
-        <div class="step"><div><h3>How much will it cost?</h3><p>Pricing is undecided. Local use is intended to be free and won’t require an account.</p></div></div>
-        <div class="step"><div><h3>Is <span data-brand>OneBase</span> the final name?</h3><p>It’s a working name for now.</p></div></div>
-        <div class="step"><div><h3>Will there be an iOS app?</h3><p>Native iOS is planned after the MVP. The MVP direction includes an installable PWA.</p></div></div>
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap how">
+        <div class="how-main stack">
+          <p class="mono kicker">02 / How it works</p>
+          <h2 id="how-title">Say it.<br>It snaps on.</h2>
+          <ol class="steps">
+            <li class="step"><span class="mono step-num step-num-amber">01</span><div><h3>Describe the app</h3><p>Plain words. Building sends your message plus table and column names, never your rows.</p></div></li>
+            <li class="step"><span class="mono step-num step-num-ink">02</span><div><h3>It snaps onto your base</h3><p>Apps are JSON specs drawn by a fixed renderer. Nothing generated runs as code, and you allow or deny each one.</p></div></li>
+            <li class="step"><span class="mono step-num step-num-grey">03</span><div><h3>Swap it any time</h3><p>Turn a list into a chart, or delete the app. Your sets, spending and pages stay in the base.</p></div></li>
+          </ol>
+          <div class="privacy-notes" role="group" aria-labelledby="notes-title">
+            <h3 class="mono kicker" id="notes-title">What leaves your device</h3>
+            <ul>
+              <li><strong>Free chat</strong> sends a summary, names and row counts, never row values.</li>
+              <li><strong>Importing</strong> a CSV, JSON or pasted data sends column names and up to 5 sample rows only if you tap yes, and one tap undoes it.</li>
+              <li><strong>AI</strong> is free on our key up to a monthly limit, or bring your own Claude (Anthropic) key.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="agent">
+          <div class="agent-head"><p class="agent-title">Agent</p><p class="mono agent-sub">Ask · do · build</p></div>
+          <p class="bubble">How many workouts this week?</p>
+          <p class="reply">Two — Monday and Wednesday.</p>
+          <p class="bubble">Log bench 90 kg × 5.</p>
+          <div class="allow">
+            <p class="mono kicker">Allow this change?</p>
+            <p class="mono allow-line">FitTrack · sets · add 1 row · bench 90 × 5</p>
+            <div class="btn-row btn-row-tight"><span class="chip chip-amber">Allow</span><span class="chip chip-line">Deny</span></div>
+          </div>
+          <p class="bubble">Build me a plate calculator.</p>
+          <div class="built"><p class="built-name">Plate Calculator</p><p class="mono built-tag">Snapped on</p></div>
+          <p class="agent-note">Illustration of the agent chat. With your own Claude key, it changes rows only when you allow each action.</p>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section shell signup-section" id="early-access" aria-labelledby="signup-title">
-      <div class="signup-copy"><p class="eyebrow">05 / GET IN EARLY</p><h2 id="signup-title">Interested?<br><em>Let’s keep in touch.</em></h2><p>Join the list for early-access news, and tell us what you’d like to make with your data.</p><div class="signup-note"><span aria-hidden="true">✳</span><p>This is an early project.<br><strong>Your perspective can help shape it.</strong></p></div></div>
-      <div class="form-card"><div class="form-card-heading"><span>EARLY ACCESS</span><span aria-hidden="true">✳</span></div><h3>Join the list.</h3><p>Leave your email and, if you like, a little about your idea.</p>
-        <form id="signup-form" method="post">
-          <div class="field"><label for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="email-error"><p class="field-error" id="email-error" data-error="email" aria-live="polite"></p></div>
-          <div class="field"><label for="signup-idea">What would you build?</label><p class="optional">Optional, 500 characters max.</p><textarea id="signup-idea" name="idea" rows="4" maxlength="500" placeholder="Tell us about your idea." aria-describedby="idea-error"></textarea><p class="field-error" id="idea-error" data-error="idea" aria-live="polite"></p></div>
-          <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <button class="button button-dark form-submit" type="submit">Join the early-access list <span aria-hidden="true">↗</span></button>
-          <p class="form-status" data-signup-status role="status" aria-live="polite"></p>
-          <p class="form-footnote">We use your email and idea only for early-access news. We won’t sell or share them. Ask for removal at <a data-contact-email href="mailto:shazambbw@protonmail.com">shazambbw@protonmail.com</a>. See our <a href="privacy.html">privacy notice</a>.</p>
-          <noscript><p class="form-footnote">JavaScript is required to join the early-access list.</p></noscript>
-        </form>
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap stack">
+        <div class="section-head">
+          <div class="head-main"><p class="mono kicker">03 / Roadmap</p><h2 id="roadmap-title">Built one piece at a time.</h2></div>
+          <p class="head-aside">A direction, not a promise. This is an early project, and the order may change.</p>
+        </div>
+        <div class="roadmap-board">
+          <ol class="roadmap-list">
+            <li class="stage stage-now"><p class="mono stage-label"><span class="dot dot-ink" aria-hidden="true"></span>Now · shipped</p><h3>The base</h3><p>On-device base, an installable web app, interfaces built from a sentence, agent chat, and import with undo.</p></li>
+            <li class="stage stage-next"><p class="mono stage-label">Next</p><h3>Connectors and photos</h3><p>Bring data in from places you already use, starting with sources that need no setup. Photo import.</p></li>
+            <li class="stage stage-after"><p class="mono stage-label">After MVP</p><h3>Native iPhone app</h3><p>Health data with your permission, widgets and Shortcuts.</p></li>
+            <li class="stage stage-ideas"><p class="mono stage-label">Ideas</p><h3>Sync and sharing</h3><p>Optional sync between devices and sharing apps. Ideas, not commitments.</p></li>
+          </ol>
+        </div>
+        <p class="mono fine">Direction, not promises. App data stays on your device.</p>
+      </div>
+    </section>
+
+    <section class="section access" id="early-access" aria-labelledby="signup-title">
+      <div class="wrap">
+        <div class="access-grid">
+          <div class="access-copy stack">
+            <p class="mono kicker">04 / Early access</p>
+            <h2 class="h2-xl" id="signup-title">What would you snap on first?</h2>
+            <p class="lead lead-sm">Join the list for early-access news and tell us the app you’d build. Your idea helps decide what we make next.</p>
+            <div id="faq" class="faq" role="group" aria-labelledby="faq-title">
+              <h3 class="mono kicker" id="faq-title">Quick answers</h3>
+              <ul class="faq-grid">
+                <li class="card card-sm"><h4>Where’s my data?</h4><p>On your device, in SQLite. Export any time.</p></li>
+                <li class="card card-sm"><h4>What does the AI see?</h4><p>Building: table and column names plus your message. Free chat: names and row counts. Never row values.</p></li>
+                <li class="card card-sm"><h4>What will it cost?</h4><p>Local use is free, no account. AI is free up to a monthly limit, or use your own Claude key. Future pricing is undecided.</p></li>
+              </ul>
+            </div>
+          </div>
+          <form id="signup-form" class="signup" method="post">
+            <div class="signup-head"><p class="mono">Early-access list</p><p class="mono"><span class="dot dot-amber" aria-hidden="true"></span>Open</p></div>
+            <h3 class="signup-title">Join the list.</h3>
+            <div class="field"><label class="mono" for="email">Email address <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required aria-describedby="email-error"><p class="field-error" id="email-error" data-error="email" aria-live="polite"></p></div>
+            <div class="field"><div class="label-row"><label class="mono" for="signup-idea">What would you build?</label><span class="mono opt" id="idea-hint">Optional · 500 characters</span></div><textarea id="signup-idea" name="idea" rows="3" maxlength="500" placeholder="A habit tracker that resets every Monday…" aria-describedby="idea-hint idea-error"></textarea><p class="field-error" id="idea-error" data-error="idea" aria-live="polite"></p></div>
+            <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <button class="btn btn-amber form-submit" type="submit">Join the early-access list</button>
+            <p class="form-status" data-signup-status role="status" aria-live="polite"></p>
+            <p class="form-footnote">We use your email and idea only for early-access news. We won’t sell or share them. Ask for removal at <a data-contact-email href="mailto:shazambbw@protonmail.com">shazambbw@protonmail.com</a>. See our <a href="privacy.html">privacy notice</a>.</p>
+            <noscript><p class="form-footnote">JavaScript is required to join the early-access list.</p></noscript>
+          </form>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell"><div class="footer-main"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span data-brand>OneBase</span><span class="brand-dot" aria-hidden="true">.</span></a><p>A working name for a different kind of app.</p></div><div class="footer-links"><a data-demo-link href="https://killaskt.github.io/onebase-demo/">Demo</a><a data-source-link href="https://github.com/Killaskt/onebase-demo">Source</a><a href="privacy.html">Privacy</a></div></div><div class="footer-bottom"><span>© <span data-brand>OneBase</span></span><span>YOUR DATA. YOUR RULES. <span aria-hidden="true">✳</span></span></div></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><a class="brand brand-small" href="index.html"><svg class="brand-mark" aria-hidden="true" width="24" height="24" viewBox="0 0 30 30"><rect x="2" y="16" width="26" height="11" rx="4" fill="#1A1A1A"/><rect x="4" y="4" width="10" height="10" rx="3" fill="#F5B51B"/><rect x="16" y="4" width="10" height="10" rx="3" fill="#1A1A1A"/></svg><span data-brand>OneBase</span></a><p class="mono">A working name</p></div>
+      <nav class="footer-nav" aria-label="Footer"><a data-demo-link href="https://killaskt.github.io/onebase-demo/">Demo</a><a data-source-link href="https://github.com/Killaskt/onebase-demo">Source</a><a href="privacy.html">Privacy</a></nav>
+      <p class="mono footer-tag">Your data. Your apps. Your rules.</p>
+    </div>
+  </footer>
 </body>
 </html>

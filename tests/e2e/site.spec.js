@@ -152,40 +152,50 @@ for (const colorScheme of ['light', 'dark']) {
   }
 }
 
-test('uses the requested light and dark backgrounds', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+test('uses the Modules palette and the self-hosted typeface', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 242, 236)');
-  await page.emulateMedia({ colorScheme: 'dark' });
-  const color = await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
-  const channels = color.match(/\d+/g)?.map(Number);
-  expect(channels).toBeTruthy();
-  for (const [actual, target] of channels.slice(0, 3).map((value, i) => [value, [27, 26, 23][i]])) {
-    expect(Math.abs(actual - target)).toBeLessThanOrEqual(10);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(237, 237, 234)');
+  await expect(page.locator('.signup')).toHaveCSS('background-color', 'rgb(26, 26, 26)');
+  await expect(page.locator('.btn-amber').first()).toHaveCSS('background-color', 'rgb(245, 181, 27)');
+  await expect(page.locator('.btn-amber').first()).toHaveCSS('color', 'rgb(26, 26, 26)');
+  for (const selector of ['h1', '#idea h2', '.signup-title', '.mod-name']) {
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', /Instrument Sans/);
   }
+  await expect(page.locator('.mono').first()).toHaveCSS('font-family', /Geist Mono/);
+  await expect(page.locator('.brand').first()).toHaveCSS('font-weight', '700');
 });
 
-test('keeps inverted surfaces dark and uses the self-hosted typeface in both themes', async ({ page }) => {
-  for (const colorScheme of ['light', 'dark']) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto('/');
-    for (const selector of ['.ticker', '.site-footer', '.card-base']) {
-      await expect(page.locator(selector)).toHaveCSS('background-color', 'rgb(27, 26, 23)');
-      await expect(page.locator(selector)).toHaveCSS('color', 'rgb(244, 242, 236)');
-    }
-    for (const selector of ['.ticker-inner span:nth-child(2)', '.footer-bottom > span:last-child span', '.footer-brand .brand-dot']) {
-      await expect(page.locator(selector)).toHaveCSS('color', 'rgb(245, 181, 27)');
-    }
-    await expect(page.locator('.mini-mark b').first()).toHaveCSS('background-color', 'rgb(244, 242, 236)');
-    await expect(page.locator('.button-dark').first()).toHaveCSS('background-color', 'rgb(245, 181, 27)');
-    await expect(page.locator('.button-dark').first()).toHaveCSS('color', 'rgb(27, 26, 23)');
-    for (const selector of ['h1', '#idea h2', '.form-card h3', '.art-card strong']) {
-      await expect(page.locator(selector).first()).toHaveCSS('font-family', /Instrument Sans/);
-    }
-    await expect(page.locator('.brand').first()).toHaveCSS('font-weight', '700');
-    await page.locator('.footer-links a').first().focus();
-    await expect(page.locator('.footer-links a').first()).toHaveCSS('outline-color', 'rgb(244, 242, 236)');
+test('has one h1, landmarks and nav anchors that reach real sections', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  for (const landmark of ['banner', 'main', 'contentinfo']) {
+    await expect(page.getByRole(landmark)).toHaveCount(1);
   }
+  const hrefs = await page.locator('#site-nav a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  expect(hrefs).toEqual(['#idea', '#how-it-works', '#roadmap', '#faq', '#early-access']);
+  for (const href of hrefs) await expect(page.locator(href)).toHaveCount(1);
+});
+
+test('the mobile menu opens and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Menu' });
+  const nav = page.locator('#site-nav');
+  await expect(nav).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await nav.getByRole('link', { name: 'Roadmap' }).click();
+  await expect(nav).toBeHidden();
+  await expect(page).toHaveURL(/#roadmap$/);
+  const box = await toggle.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+});
+
+test('the phone hero does not scroll sideways at 390px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('section navigation remains available on mobile without JavaScript', async ({ browser }) => {
@@ -197,8 +207,9 @@ test('section navigation remains available on mobile without JavaScript', async 
     for (const name of ['The idea', 'How it works', 'Roadmap', 'FAQ']) {
       await expect(nav.getByRole('link', { name })).toBeVisible();
     }
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
     await nav.getByRole('link', { name: 'Roadmap' }).click();
-    await expect(page).toHaveURL(/#roadmap$/);
+    await expect(page).toHaveURL(/index\.html#roadmap$|\/#roadmap$/);
     await expect(page.locator('#roadmap')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
